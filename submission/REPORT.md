@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Chọn trước khi tạo ứng viên: b − c ≥ 4 trên 40 cặp (tăng tối thiểu 10 điểm phần trăm), c ≤ 2 để hạn chế hồi quy, không chấp nhận hồi quy protected hoặc lỗi critical. Token tăng tối đa 20% để cân bằng chất lượng và chi phí. Luôn báo McNemar và CI 90% (alpha = 0,10), không bắt buộc ý nghĩa thống kê vì tập val nhỏ; quyết định dựa trên mức cải thiện thực tế và các ràng buộc an toàn. Smoke phải đạt 3/3 trước khi đổi ACTIVE. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
