@@ -1,8 +1,12 @@
 {
-  "target_cluster": "_(điền)_",
-  "hypothesis": "_(điền)_",
-  "lesson": "_(điền)_",
-  "evidence_task_ids": [],
-  "predicted_delta_pp": null,
-  "predicted_token_change_pct": null
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "Agent v0 co the chi sua cach chia lo theo truong hop duoc bao cao ma bo sot kiem tra dau vao rong. Ca ba issue dev yeu cau tu choi dau vao rong va kich thuoc khong duong. Bang chung dev: dev-chunk-50ce085b3a, dev-chunk-5a0b7d48d0, dev-chunk-f227677edf; visible PASS, evaluator FAIL voi tag edge_empty.",
+  "lesson": "When fixing a chunking function, explicitly reject empty input and nonpositive batch sizes as required by its contract. Keep the last partial batch, including when the input is shorter than the batch size.",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "predicted_delta_pp": 7.5,
+  "predicted_token_change_pct": 11.1
 }
