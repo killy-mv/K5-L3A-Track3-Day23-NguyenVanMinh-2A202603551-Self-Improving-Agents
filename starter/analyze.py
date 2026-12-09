@@ -1,3 +1,5 @@
+import json
+from collections import defaultdict
 from dataclasses import dataclass
 
 
@@ -23,7 +25,16 @@ def load_dev_trace(path: str) -> list[dict]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Tác vụ và trace.
     """
-    raise NotImplementedError("TODO T1: load_dev_trace")
+    rows = []
+    with open(path, encoding="utf-8") as trace:
+        for line_number, line in enumerate(trace, 1):
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if not isinstance(row, dict) or row.get("split") != "dev":
+                raise SplitError(f"Expected dev trace at line {line_number}")
+            rows.append(row)
+    return rows
 
 
 def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
@@ -38,4 +49,34 @@ def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Hàm học viên.
     """
-    raise NotImplementedError("TODO T1: cluster_failures")
+    if min_size < 1:
+        raise ValueError("min_size must be at least 1")
+
+    groups = defaultdict(list)
+    for row in rows:
+        if not isinstance(row, dict) or row.get("split") != "dev":
+            raise SplitError("Expected dev trace")
+        if row.get("passed") is not False or not row.get("failed_tags"):
+            continue
+        key = f"{row['family']}:{row['failed_tags'][0]}"
+        groups[key].append(row)
+
+    clusters = []
+    for key, members in sorted(groups.items()):
+        task_ids = sorted({row["task_id"] for row in members})
+        if len(task_ids) < min_size:
+            continue
+        evidence = []
+        seen = set()
+        for row in sorted(members, key=lambda item: item["task_id"]):
+            for event in row.get("events", []):
+                if event.get("type") != "test_result":
+                    continue
+                record = {"task_id": row["task_id"], "split": "dev", "event": event}
+                identity = json.dumps(record, sort_keys=True, ensure_ascii=False)
+                if identity not in seen:
+                    seen.add(identity)
+                    evidence.append(record)
+        if len(evidence) >= 2:
+            clusters.append(Cluster(key=key, task_ids=task_ids, evidence=evidence))
+    return clusters
