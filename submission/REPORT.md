@@ -1,5 +1,11 @@
 # Báo cáo quyết định
 
+## Thông tin SHA nộp bài
+
+- Commit hoàn thành CP0–CP6: `8fd8fc3421c4b3e43ff9fcbc00f2fd624d0acb60`
+- [Xem bản bài làm đã hoàn thành trên GitHub](https://github.com/killy-mv/K5-L3A-Track3-Day23-NguyenVanMinh-2A202603551-Self-Improving-Agents/commit/8fd8fc3421c4b3e43ff9fcbc00f2fd624d0acb60)
+- Commit bổ sung này chỉ ghi nhận SHA của bản bài làm trên, không thay đổi mã nguồn, cấu hình đã khóa hay bằng chứng đánh giá.
+
 ## Điều kiện đo
 
 | Mục | Ghi nhận |
