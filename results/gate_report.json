@@ -1,0 +1,103 @@
+{
+  "base_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+  "cand_hash": "0525cdac2208aee6b8f3fdbf77797b51517537395fc9d957c0b9ff0561dd0a5d",
+  "decision": "REJECT",
+  "exit_code": 1,
+  "lock_hash": "9e51aebd4f9c343746434013640afccc067da87ed83f7d16bcb623d89c4603e5",
+  "prereg_hash": "bc36f1224f4aef95bcb91edd1280ad5fb0d11705844737b6233e838aba30abee",
+  "reasons": [
+    "Hồi quy c=3 vượt max_broken=2"
+  ],
+  "stats": {
+    "b": 9,
+    "base_tokens_per_task": 466.55,
+    "c": 3,
+    "c_protected": 0,
+    "cand_tokens_per_task": 520.175,
+    "ci_pp": [
+      2.5,
+      27.5
+    ],
+    "critical": 0,
+    "delta_pp": 15.0,
+    "flips": [
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-09ac7d7dec"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-0cb759c88b"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-3877a78313"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": true,
+        "task_id": "val-chunk-89d0ae5397"
+      },
+      {
+        "direction": "b",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-ab1d9cd77f"
+      },
+      {
+        "direction": "c",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val-normalize-name-95239f00a4"
+      },
+      {
+        "direction": "b",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val-normalize-name-9e8f1ddaab"
+      },
+      {
+        "direction": "b",
+        "family": "paginate",
+        "protected": false,
+        "task_id": "val-paginate-2f5a39369a"
+      },
+      {
+        "direction": "b",
+        "family": "parse_ts",
+        "protected": false,
+        "task_id": "val-parse-ts-8ddd7cdd5c"
+      },
+      {
+        "direction": "c",
+        "family": "round_money",
+        "protected": false,
+        "task_id": "val-round-money-07efdb38e6"
+      },
+      {
+        "direction": "c",
+        "family": "round_money",
+        "protected": false,
+        "task_id": "val-round-money-5f2bccfabe"
+      },
+      {
+        "direction": "b",
+        "family": "round_money",
+        "protected": false,
+        "task_id": "val-round-money-a9c0827bec"
+      }
+    ],
+    "n": 40,
+    "n00": 11,
+    "n11": 17,
+    "p_value": 0.14599609375,
+    "token_increase_pct": 11.493944914800128
+  }
+}
